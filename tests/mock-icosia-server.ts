@@ -116,13 +116,14 @@ export class MockIcosiaServer {
     }
     if (method === 'GET' && url === '/v1/models') {
       this.sendJson(res, 200, {
-        models: [{ id: 'ico-1', name: 'ICO-1', fps: 25 }],
-        presets: {
-          hands: ['wave', 'open_palms', 'point_right'],
-          head: ['nod', 'tilt_left'],
-          expression: ['warm_smile', 'surprised'],
-          camera: ['lean_in'],
-        },
+        models: [{ id: 'ico', label: 'ICO-1', supports_product: true }],
+        actions: [
+          { id: 'wave', slot: 'hand', label_en: 'Wave' },
+          { id: 'open_palms', slot: 'hand', label_en: 'Open palms' },
+          { id: 'nod', slot: 'head', label_en: 'Nod' },
+          { id: 'lean_in', slot: 'head', label_en: 'Lean in' },
+        ],
+        tts_enabled: true,
       });
       return;
     }
@@ -166,12 +167,18 @@ export class MockIcosiaServer {
         this.sendJson(res, 400, { error: { code: 'bad_request', message: 'Missing file or name' } });
         return;
       }
-      this.sendJson(res, 201, { id: 'av_created_99', name: 'Uploaded Host', status: 'preparing' });
+      this.sendJson(res, 201, {
+        ok: true,
+        avatar: { id: 'av_created_99', name: 'Uploaded Host', status: 'preparing' },
+      });
       return;
     }
     const prodMatch = url.match(/^\/v1\/avatars\/([^/]+)\/products$/);
     if (method === 'POST' && prodMatch) {
-      this.sendJson(res, 201, { id: 'pr_created_77', label: 'Matcha Bottle', desc: 'Ceramic bottle' });
+      this.sendJson(res, 201, {
+        ok: true,
+        product: { id: 'pr_created_77', label: 'Matcha Bottle', desc: 'Ceramic bottle' },
+      });
       return;
     }
     if (method === 'POST' && url === '/v1/sessions') {
@@ -243,7 +250,7 @@ export class MockIcosiaServer {
       const id = resumeMatch[1]!;
       const sess = this.activeSessions.get(id);
       if (sess) sess.state = 'live';
-      this.sendJson(res, 200, { id, state: 'live' });
+      this.sendJson(res, 200, { ok: true, session: { id, state: 'live' } });
       return;
     }
     const ctrlMatch = url.match(/^\/v1\/sessions\/([^/]+)\/control$/);
@@ -310,8 +317,8 @@ export class MockIcosiaServer {
           JSON.stringify({
             event: 'session.ready',
             avatar: avatarId,
-            resolution: [720, 1280],
-            output: [720, 1280],
+            resolution: '544x960',
+            output: '720x1280',
             fps: 25,
             cut_insert: true,
           }),

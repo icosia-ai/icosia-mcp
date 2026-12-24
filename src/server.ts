@@ -270,6 +270,7 @@ export function createIcosiaMcpServer(options: CreateServerOptions = {}) {
           output: ready.output,
           fps: ready.fps,
           cut_insert: ready.cut_insert,
+          play_url: refreshed.play_url,
           playback_url: playUrl,
           ffplay_command: playUrl ? `ffplay "${playUrl}"` : undefined,
         });

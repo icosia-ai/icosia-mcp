@@ -220,7 +220,11 @@ export class IcosiaClient {
     if (params.aspect_ratio) form.append('aspect_ratio', params.aspect_ratio);
     if (params.script) form.append('script', params.script);
     if (params.desc) form.append('desc', params.desc);
-    return this.request<Avatar>('POST', '/v1/avatars', { formData: form, idempotent: true });
+    const res = await this.request<Avatar | { avatar?: Avatar }>('POST', '/v1/avatars', {
+      formData: form,
+      idempotent: true,
+    });
+    return 'avatar' in res && res.avatar ? res.avatar : (res as Avatar);
   }
 
   async addAvatarProduct(avatarId: string, params: AddProductParams): Promise<AvatarProduct> {
@@ -229,9 +233,14 @@ export class IcosiaClient {
     form.append('file', new Blob([bytes], { type: inferMimeType(params.filePath) }), path.basename(params.filePath));
     form.append('label', params.label);
     if (params.desc) form.append('desc', params.desc);
-    return this.request<AvatarProduct>('POST', `/v1/avatars/${encodeURIComponent(avatarId)}/products`, {
-      formData: form,
-    });
+    const res = await this.request<AvatarProduct | { product?: AvatarProduct }>(
+      'POST',
+      `/v1/avatars/${encodeURIComponent(avatarId)}/products`,
+      {
+        formData: form,
+      },
+    );
+    return 'product' in res && res.product ? res.product : (res as AvatarProduct);
   }
 
   createSession(params: CreateSessionParams = {}): Promise<Session> {
@@ -272,8 +281,13 @@ export class IcosiaClient {
     return this.request('POST', `/v1/sessions/${encodeURIComponent(sessionId)}/keepalive`, { body: {} });
   }
 
-  resumeSession(sessionId: string): Promise<Session> {
-    return this.request('POST', `/v1/sessions/${encodeURIComponent(sessionId)}/resume`, { body: {} });
+  async resumeSession(sessionId: string): Promise<Session> {
+    const res = await this.request<Session | { session?: Session }>(
+      'POST',
+      `/v1/sessions/${encodeURIComponent(sessionId)}/resume`,
+      { body: {} },
+    );
+    return 'session' in res && res.session ? res.session : (res as Session);
   }
 
   endSession(sessionId: string): Promise<Record<string, unknown>> {

@@ -87,7 +87,7 @@ describe('ICOSIA MCP Server End-to-End', () => {
     expect((statusJson.account as { tier: string }).tier).toBe('developer');
 
     const modelsRes = await mcpClient.callTool({ name: 'icosia_list_models_and_presets', arguments: {} });
-    expect(parseToolJson(modelsRes as never).presets).toBeTruthy();
+    expect(parseToolJson(modelsRes as never).actions).toBeTruthy();
 
     // 2. Avatars & uploads
     const avatarsRes = await mcpClient.callTool({ name: 'icosia_list_avatars', arguments: {} });
@@ -145,7 +145,7 @@ describe('ICOSIA MCP Server End-to-End', () => {
         session_id: sessionId,
         action: 'speak',
         text: 'Hello from MCP!',
-        presets: ['wave', 'warm_smile'],
+        presets: ['wave', 'nod'],
         wait_for: 'done',
       },
     });

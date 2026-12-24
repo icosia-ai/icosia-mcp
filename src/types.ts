@@ -116,6 +116,8 @@ export interface Session {
   queue_position?: number;
   estimated_wait_s?: number;
   stream_token?: string;
+  play_url?: string;
+  play_url_low?: string;
   idle_timeout_s?: number;
   max_duration_s?: number;
   live_seconds?: number;
