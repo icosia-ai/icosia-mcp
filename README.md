@@ -5,7 +5,7 @@
 
 Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server for **[ICOSIA (ICO-1)](https://icosia.ai)** — real-time interactive AI avatars and live video streaming API.
 
-Connect Claude Desktop, Cursor, Windsurf, or any MCP-compatible AI agent to ICOSIA so your assistant can create avatars from a single photo, launch live 25 fps sessions, direct speech/gestures/product demonstrations in real time, manage RTMP or LiveKit outputs, and end sessions cleanly.
+Connect Claude Desktop, Cursor, Windsurf, or any MCP-compatible AI agent to ICOSIA so your assistant can create avatars from a single photo, launch live 24 fps sessions, direct speech/gestures/product demonstrations in real time, manage RTMP or LiveKit outputs, and end sessions cleanly.
 
 - **Website**: [https://icosia.ai](https://icosia.ai)
 - **Developer Docs**: [https://developers.icosia.ai](https://developers.icosia.ai)
@@ -110,15 +110,40 @@ ICOSIA_API_KEY=ik_test_your_key_here node examples/quickstart.mjs
 
 ---
 
+## TypeScript SDK & External TTS (24 kHz PCM16)
+
+You can also import `IcosiaClient` and `IcosiaControlSession` directly in Node 20+ to drive an avatar with raw **24 kHz, 16-bit signed little-endian mono PCM** audio from any TTS provider (for example OpenAI TTS with `response_format: "pcm"`, ElevenLabs with `output_format: "pcm_24000"`, or Cartesia `pcm_s16le` at 24 kHz):
+
+```ts
+import { IcosiaClient, IcosiaControlSession } from '@icosia/mcp-server';
+
+const client = new IcosiaClient({ apiKey: process.env.ICOSIA_API_KEY });
+const session = await client.createSession({ quality: '720p' });
+const ctrl = new IcosiaControlSession(client, session.id);
+
+try {
+  await ctrl.startAvatar({ avatarId: 'av_...', profile: 'interactive_stream' });
+  // pcm: Buffer containing 24 kHz 16-bit signed LE mono PCM from your TTS engine
+  await ctrl.streamPcmAudio({ pcm, text: 'Hello from external TTS!', when: 'now', waitFor: 'done' });
+} finally {
+  await ctrl.close();
+  await client.endSession(session.id);
+}
+```
+
 ## Development & Testing
 
 ```bash
 npm run typecheck
-npm test
 npm run build
+npm test
 ```
 
-All tests run locally against a deterministic in-process mock ICOSIA HTTP + `icosia.v1` WebSocket server (no external network or API key required).
+All tests run locally against a deterministic in-process mock ICOSIA HTTP + `icosia.v1` WebSocket server (no external network or API key required). Build before running `npm test` because the stdio E2E test spawns `dist/cli.js`.
+
+## Related
+
+- **[icosia-livekit-agent](https://github.com/icosia-ai/icosia-livekit-agent)** — Official LiveKit Agents 1.x Python plugin (`livekit-plugins-icosia`) with automatic audio resampling from any TTS rate/channel layout and native BYO LiveKit WebRTC publishing.
 
 ---
 
