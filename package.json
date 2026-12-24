@@ -1,0 +1,57 @@
+{
+  "name": "@icosia/mcp-server",
+  "version": "0.1.0",
+  "description": "Official Model Context Protocol (MCP) server for ICOSIA (ICO-1) real-time interactive AI avatars and live video API",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://icosia.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/icosia-ai/icosia-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/icosia-ai/icosia-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "icosia",
+    "ico-1",
+    "ai-avatar",
+    "digital-human",
+    "realtime-video",
+    "live-commerce"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "icosia-mcp": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts src/cli.ts --format esm --dts --clean --target node20",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "start": "node dist/cli.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "ws": "^8.18.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/ws": "^8.18.1",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3"
+  }
+}
