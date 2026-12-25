@@ -7,7 +7,7 @@
   "homepage": "https://icosia.ai",
   "repository": {
     "type": "git",
-    "url": "https://github.com/icosia-ai/icosia-mcp.git"
+    "url": "git+https://github.com/icosia-ai/icosia-mcp.git"
   },
   "bugs": {
     "url": "https://github.com/icosia-ai/icosia-mcp/issues"
@@ -26,7 +26,7 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "icosia-mcp": "./dist/cli.js"
+    "icosia-mcp": "dist/cli.js"
   },
   "files": [
     "dist",
