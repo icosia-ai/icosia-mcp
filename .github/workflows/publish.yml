@@ -26,3 +26,10 @@ jobs:
       - run: npm test
       - name: Publish package to npm
         run: npm publish --provenance --access public
+      - name: Wait for npm registry propagation
+        run: sleep 10
+      - name: Publish to Official MCP Registry
+        run: |
+          curl -sSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.48/mcp-publisher_linux_amd64.tar.gz" | tar -xz
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
