@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/icosia-ai/icosia-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/icosia-ai/icosia-mcp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-icosia-ai-icosia-mcp-218206c9/badge.svg)](https://www.tensorblock.co/mcp/servers/github-icosia-ai-icosia-mcp-218206c9)
+
 
 Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server for **[ICOSIA (ICO-1)](https://icosia.ai)** — real-time interactive AI avatars and live video streaming API.
 
